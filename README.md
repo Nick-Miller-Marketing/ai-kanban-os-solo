@@ -10,20 +10,20 @@ Created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com)
 
 ## How it works
 
-- **The board** (Notion, Asana or ClickUp) holds your vision, your domains with their definitions of success, and the epics and stories under them. Every story keeps its own dated notes, so any agent can pick it up cold.
-- **`AGENTS.md`** tells every agent how to work: what it can do on its own, what it must ask first, how to log work and decisions, and how to keep story pages short.
-- **This folder** has one sub-folder per domain, each with its own `AGENTS.md` and `context.md`.
-- **Claude Code** reads the rules, opens the story, does the work, and writes back to the board.
+- **The board** (Notion, Asana or ClickUp) holds your vision, your business areas with their definitions of success, and the projects and tasks under them. Every task keeps its own dated notes, so any agent can pick it up cold.
+- **`AGENTS.md`** tells every agent how to work: what it can do on its own, what it must ask first, how to log work and decisions, and how to keep task pages short.
+- **This folder** has one sub-folder per business area, each with its own `AGENTS.md` and `context.md`.
+- **Claude Code** reads the rules, opens the task, does the work, and writes back to the board.
 
 ```
 Vision
-  Domains (each with a definition of success)
-    Epics
-      Stories (with dated notes)
-  Context pages (business facts, per domain)
+  Business areas (each with a definition of success)
+    Projects
+      Tasks (with dated notes)
+  Context pages (business facts, per business area)
 ```
 
-A board tool works with this only if it can hold domains, epics and stories in that order.
+A board tool works with this only if it can hold business areas, projects and tasks in that order.
 
 ## What's in the repo
 
@@ -32,14 +32,14 @@ A board tool works with this only if it can hold domains, epics and stories in t
 | `AGENTS.md` | System-wide rules for every agent. Fill in the `[placeholders]`. |
 | `CLAUDE.md` | Claude Code specifics. Imports `AGENTS.md`. |
 | `.env.example` | Placeholder keys. Copy to `.env`, which git ignores. |
-| `domains/_template/` | Starting files for a new domain (`AGENTS.md`, `CLAUDE.md`, `context.md`). |
-| `domains/_archive/` | Where archived domains go. Nothing is deleted. |
-| `.claude/skills/setup/` | First-time setup: interviews you, then fills in the board, the domain folders and `AGENTS.md`. |
+| `areas/_template/` | Starting files for a new business area (`AGENTS.md`, `CLAUDE.md`, `context.md`). |
+| `areas/_archive/` | Where archived business areas go. Nothing is deleted. |
+| `.claude/skills/setup/` | First-time setup: interviews you, then fills in the board, the business area folders and `AGENTS.md`. |
 | `.claude/skills/end-session/` | Closes a session: summary, notes on the board, docs check, commit offer. |
-| `.claude/skills/new-domain/` | Adds a domain to the board and creates its folder. |
-| `.claude/skills/archive-domain/` | Archives a domain on the board and moves its folder to `domains/_archive/`. |
+| `.claude/skills/new-area/` | Adds a business area to the board and creates its folder. |
+| `.claude/skills/archive-area/` | Archives a business area on the board and moves its folder to `areas/_archive/`. |
 | `docs/connecting-other-agents.md` | How to bring other agents or bots in safely. |
-| `docs/claude-desktop.md` | Copy-paste preferences and project instructions for the Claude desktop or web app. |
+| `docs/claude-desktop.md` | Copy-paste preferences and Claude project instructions for the Claude desktop or web app. |
 
 ## What you need
 
@@ -69,32 +69,32 @@ Set me up with the AI Kanban OS (https://github.com/Nick-Miller-Marketing/ai-kan
 ## Quick start
 
 1. **Get the repo.** On GitHub, click "Use this template" and choose **Private** for your copy, because it will hold your business details. Don't use Fork (forks of public repos are public), and never switch your copy to Public later: that would publish its whole history. Then clone or download your copy and open the folder in Claude Code.
-2. **Set up your board.** On Notion, duplicate the ready-made [AI Kanban OS Notion template](https://nickmillermarketing.notion.site/AI-Business-OS-Notion-template-42ac345575b481a28f6ac632e7b50a87): the databases come linked, with a sample domain to show what good looks like. On ClickUp or Asana, skip this step: `/setup` builds the board for you (guides: [docs/clickup-setup.md](docs/clickup-setup.md), [docs/asana-setup.md](docs/asana-setup.md)).
+2. **Set up your board.** On Notion, duplicate the ready-made [AI Kanban OS Notion template](https://nickmillermarketing.notion.site/AI-Business-OS-Notion-template-42ac345575b481a28f6ac632e7b50a87): the databases come linked, with a sample business area to show what good looks like. On ClickUp or Asana, skip this step: `/setup` builds the board for you (guides: [docs/clickup-setup.md](docs/clickup-setup.md), [docs/asana-setup.md](docs/asana-setup.md)).
 3. **Connect Claude Code to the board** with the board's connector or MCP server. Most sign in through your browser and need no key. If a tool does need a key, keep it in `.env`, never in a committed file.
-4. **Fill in `AGENTS.md`.** Replace the `[placeholders]` with your name, business and board links. Or type `/setup`: Claude Code interviews you, then fills in `AGENTS.md`, your vision, your domains and a first epic with a few stories, and creates the domain folders (steps 4 and 5 in one go).
-5. **Add your first domain.** Ask Claude Code to "add a domain" (or type `/new-domain`). The skill interviews you and sets up the board card and folder.
-6. **Work from stories.** Point Claude Code at a story, let it work, and finish with "end session" (or type `/end-session`).
+4. **Fill in `AGENTS.md`.** Replace the `[placeholders]` with your name, business and board links. Or type `/setup`: Claude Code interviews you, then fills in `AGENTS.md`, your vision, your business areas and a first project with a few tasks, and creates the business area folders (steps 4 and 5 in one go).
+5. **Add your first business area.** Ask Claude Code to "add a business area" (or type `/new-area`). The skill interviews you and sets up the board card and folder.
+6. **Work from tasks.** Point Claude Code at a task, or say "start work on my top priority items", let it work, and finish with "end session" (or type `/end-session`).
 
 ## After setup
 
-1. **Start on your first story.** `/setup` ends with a link to it. Open Claude Code in your folder and say "work on" followed by the story link.
-2. **End every session with `/end-session`.** It adds notes to the stories you worked on and offers to commit, so the next session picks up where you left off.
-3. **Add or retire domains** with `/new-domain` and `/archive-domain`. Nothing is ever deleted.
-4. **Also use the Claude desktop or web app?** Copy the preferences and project instructions in [docs/claude-desktop.md](docs/claude-desktop.md), so chats there follow the same rules.
+1. **Start on your first task.** `/setup` ends with a link to it. Open Claude Code in your folder and say "work on" followed by the task link. Or say "start work on my top priority items" and let it find the task.
+2. **End every session with `/end-session`.** It adds notes to the tasks you worked on and offers to commit, so the next session picks up where you left off.
+3. **Add or retire business areas** with `/new-area` and `/archive-area`. Nothing is ever deleted.
+4. **Also use the Claude desktop or web app?** Copy the preferences and Claude project instructions in [docs/claude-desktop.md](docs/claude-desktop.md), so chats there follow the same rules.
 5. **Bringing in other agents?** Follow [docs/connecting-other-agents.md](docs/connecting-other-agents.md).
 
 ### Big files
 
-Keep images, videos, PDFs and spreadsheets wherever you already store files, for example Google Drive, not in this repo. For housekeeping, give each domain its own folder there, named like the domain on your board, and link to the file from the story or context page that uses it.
+Keep images, videos, PDFs and spreadsheets wherever you already store files, for example Google Drive, not in this repo. For housekeeping, give each business area its own folder there, named like the business area on your board, and link to the file from the task or context page that uses it.
 
 ## Ground rules baked in
 
 - Agents ask before deleting, publishing, sending, spending money or changing billing.
 - Secrets never go in the repo, the board or chat.
 - Decisions get logged on the board in your own words, the same turn you make them.
-- Notes live on stories and context pages only. Domain pages keep their definition of success and essentials; epic pages keep their outcome and link out to notes.
-- Story and context pages get trimmed at about 2,500 words. Old notes move, word for word, to archive pages. Facts that are still true stay put.
-- No sign-offs: agents move stories against written criteria (Ready: an epic, a clear done-when, a reason it helps the epic; Done: every done-when item met, with proof). New epics and domains need your yes.
+- Notes live on tasks and context pages only. Business area pages keep their definition of success and essentials; project pages keep their outcome and link out to notes.
+- Task and context pages get trimmed at about 2,500 words. Old notes move, word for word, to archive pages. Facts that are still true stay put.
+- No sign-offs: agents move tasks against written criteria (Ready: a project, a clear done-when, a reason it helps the project; Done: every done-when item met, with proof). New projects and business areas need your yes.
 
 ## Licence
 

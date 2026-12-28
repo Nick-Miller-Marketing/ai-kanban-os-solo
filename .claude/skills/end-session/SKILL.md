@@ -1,6 +1,6 @@
 ---
 name: end-session
-description: Close a working session. Summarise what was done, add dated notes to the stories worked on, check whether any docs need updating, and offer a commit. Use when the owner says "end session", "wrap up", "close out" or "we're done for today".
+description: Close a working session. Summarise what was done, add dated notes to the tasks worked on, check whether any docs need updating, and offer a commit. Use when the owner says "end session", "wrap up", "close out" or "we're done for today".
 ---
 
 > AI Kanban OS (solo), created by Nick Miller, [Nick Miller Marketing](https://nickmillermarketing.com).
@@ -15,30 +15,30 @@ Write 3 to 5 bullets on what this session did. Be specific: files, decisions, pr
 
 ## 2. Notes on the board
 
-For each story worked on this session, add a dated note to its page body (under a "Session notes" heading; add the heading if it's missing):
+For each task worked on this session, add a dated note to its page body (under a "Session notes" heading; add the heading if it's missing):
 
 - What was done, with links.
 - What's left.
 - Any decision the owner made, in their exact words, if it isn't already on the page.
 
-Then update the story's current-state block at the top if anything in it changed (done or not, next step, blockers).
+Then update the task's current-state block at the top if anything in it changed (done or not, next step, blockers).
 
-If a story or context page you wrote to is now over about 2,500 words, trim it as described under "Keep story and context pages lean" in `AGENTS.md`.
+If a task or context page you wrote to is now over about 2,500 words, trim it as described under "Keep task and context pages lean" in `AGENTS.md`.
 
 Rules:
 
 - Notes go in the page body, never only in a comment.
-- Notes go on stories and context pages only, never on a domain or epic page (see "Writing to the board" in `AGENTS.md`).
-- Don't create an epic or domain without the owner's yes to that specific one; suggest it in step 5 instead. Adding a story to To do is fine. Move a status only when the criteria in `AGENTS.md` ("Agents move the cards, against written criteria") are met: if a story's done-when is all met, move it to Done with a note listing each item and its proof; if not, say what's left.
-- If work this session doesn't match any story, list it in step 5 as a question.
+- Notes go on tasks and context pages only, never on a business area or project page (see "Writing to the board" in `AGENTS.md`).
+- Don't create a project or business area without the owner's yes to that specific one; suggest it in step 5 instead. Adding a task to To do is fine. Move a status only when the criteria in `AGENTS.md` ("Agents move the cards, against written criteria") are met: if a task's done-when is all met, move it to Done with a note listing each item and its proof; if not, say what's left.
+- If work this session doesn't match any task, list it in step 5 as a question.
 - If the board connector fails, reconnect it or tell the owner. Don't skip the notes.
 
 ## 3. Docs check
 
 Check whether this session means any of these need an update:
 
-- `AGENTS.md` (new rule from the owner, a domain added or archived)
-- the domain's `AGENTS.md` or `context.md`
+- `AGENTS.md` (new rule from the owner, a business area added or archived)
+- the business area's `AGENTS.md` or `context.md`
 - board context pages (durable facts other agents will need)
 
 Make clear, small updates. Ask before changing a rule.
@@ -57,7 +57,7 @@ Print:
 --- Session closed ---
 Done: [2-3 lines]
 Next: [the next useful step, from the board]
-Board: [which stories and pages got notes, or "Nothing"]
-Questions: [stories to propose, unmatched work, or "None"]
+Board: [which tasks and pages got notes, or "Nothing"]
+Questions: [tasks to propose, unmatched work, or "None"]
 Blockers: [open issues, or "None"]
 ```
