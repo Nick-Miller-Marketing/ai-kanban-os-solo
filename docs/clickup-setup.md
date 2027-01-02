@@ -4,11 +4,13 @@
 
 This guide is for owners who run their work in ClickUp. Claude Code builds the whole board for you in one ClickUp Space: you answer questions, it creates the Folders, Lists, tasks and Docs. You don't build anything by hand.
 
+This guide is for the Claude Code version. Using another AI app? The prompt under "Set up with one prompt" in `README.md` guides you instead, and builds the same board.
+
 ## What you need
 
 - A ClickUp account. The free plan works.
 - Claude Code, installed and signed in.
-- Your own private copy of this repo. The one-prompt setup in `README.md` makes it for you.
+- Your own private copy of this repo. The prompt under "Set up in Claude Code with a private copy" in `README.md` makes it for you.
 
 **Sharing the Docs with a team.** Setup creates the Vision and Context Docs as private, so at first only you can see them. To share one with your team, open it, tap Share, then Share entire Doc, and set Access Level to Entire Workspace. This works on the free plan. Everything else (Folders, Lists, tasks) is shared as normal.
 

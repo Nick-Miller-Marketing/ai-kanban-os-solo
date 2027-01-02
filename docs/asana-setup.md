@@ -4,11 +4,13 @@
 
 This guide is for owners who run their work in Asana. Claude Code builds the whole board for you: you answer questions, it creates the goals, portfolios, projects, tasks and Context tables. You only do a few clicks by hand at the end.
 
+This guide is for the Claude Code version. Using another AI app? The prompt under "Set up with one prompt" in `README.md` guides you instead, and builds the same board.
+
 ## What you need
 
 - **Asana Advanced or above.** The layout uses portfolios, goals and tables, which Personal and Starter don't have. Asana's free trial starts on Advanced, so you can try it there first.
 - Claude Code, installed and signed in.
-- Your own private copy of this repo. The one-prompt setup in `README.md` makes it for you.
+- Your own private copy of this repo. The prompt under "Set up in Claude Code with a private copy" in `README.md` makes it for you.
 - A team in Asana for the projects. An existing team is fine.
 
 ## 1. Connect Asana to Claude Code
